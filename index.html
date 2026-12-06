@@ -1,8 +1,134 @@
-<!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge"><meta name=viewport content="width=device-width,initial-scale=1"><link rel="shortcut icon" type=image/x-icon href=/favicon.ico><title>Neal's Pandora's Box</title><script async src="https://www.googletagmanager.com/gtag/js?id=UA-137905024-2"></script><meta itemprop=name content="Neal's Pandora's Box"><meta itemprop=image content=https://winzipsdo.github.io/share-img.jpg><meta name=description itemprop=description content="Github Pages"><meta property=og:title content="Neal's Pandora's Box"><meta property=og:url content=https://winzipsdo.github.io><meta property=og:image content=https://winzipsdo.github.io/share-img.jpg><meta property=og:description content="Github Pages"><script>window.dataLayer = window.dataLayer || [];
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neal Zheng</title>
+  <meta name="description" content="Neal Zheng (winzipsdo): a Chrome tab sidebar, party games for the browser, a wasteland terminal theme, and pixel-art firmware for the M5Stack Cardputer.">
+  <meta name="author" content="Neal Zheng">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f4ed" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.ico">
+  <link rel="canonical" href="https://winzipsdo.github.io/">
 
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
+  <!-- QQ / 微信 分享 -->
+  <meta itemprop="name" content="Neal Zheng">
+  <meta itemprop="image" content="https://winzipsdo.github.io/share-img.jpg">
+  <meta itemprop="description" content="Neal Zheng (winzipsdo): small things for the screens I spend my days with.">
 
-    gtag('config', 'UA-137905024-2');</script><meta name=description itemprop=description content=这是要分享的内容><link href=/css/app.66a8a5c5.css rel=preload as=style><link href=/css/chunk-vendors.8450a4d8.css rel=preload as=style><link href=/js/app.a46748bc.js rel=preload as=script><link href=/js/chunk-vendors.fd57dcf1.js rel=preload as=script><link href=/css/chunk-vendors.8450a4d8.css rel=stylesheet><link href=/css/app.66a8a5c5.css rel=stylesheet></head><body><noscript><strong>We're sorry but winzipsdo.github.io doesn't work properly without JavaScript enabled. Please enable it to continue.</strong></noscript><div id=app></div><script src=/js/chunk-vendors.fd57dcf1.js></script><script src=/js/app.a46748bc.js></script></body></html>
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Neal Zheng">
+  <meta property="og:url" content="https://winzipsdo.github.io/">
+  <meta property="og:image" content="https://winzipsdo.github.io/share-img.jpg">
+  <meta property="og:description" content="Neal Zheng (winzipsdo): small things for the screens I spend my days with.">
+  <meta name="twitter:card" content="summary">
+
+  <!-- 在首帧前确定主题和语言，避免闪烁 -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var theme = localStorage.getItem('theme');
+        if (theme === 'light' || theme === 'dark') root.setAttribute('data-theme', theme);
+        var lang = localStorage.getItem('lang');
+        if (lang !== 'en' && lang !== 'zh') lang = /^zh\b/i.test(navigator.language || '') ? 'zh' : 'en';
+        root.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      } catch (e) { /* 隐私模式下 localStorage 可能不可用，用默认值即可 */ }
+      root.classList.add('js');
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
+
+  <header class="site-header wrap">
+    <a class="wordmark" href="./" aria-label="Neal Zheng, home" data-i18n-attr="aria-label:a11y.home">
+      <img class="wordmark__avatar" src="share-img.jpg" alt="" width="32" height="32">
+      <span>Neal Zheng</span>
+    </a>
+    <nav class="nav-pill" aria-label="Sections" data-i18n-attr="aria-label:nav.label">
+      <a href="#projects" data-i18n="nav.projects">Projects</a>
+      <a href="#idle" data-i18n="nav.idle">Idle</a>
+      <a href="https://github.com/winzipsdo" data-i18n="nav.github">GitHub</a>
+    </nav>
+    <div class="site-header__tools">
+      <button class="icon-btn" type="button" id="lang-toggle" lang="zh-CN" aria-label="切换到中文" data-i18n="toggle.lang" data-i18n-attr="aria-label:toggle.langLabel" hidden>中</button>
+      <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch to dark theme" hidden>
+        <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+        <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <p class="eyebrow" data-i18n="hero.eyebrow">@winzipsdo · Singapore</p>
+      <h1 class="hero__title" id="hero-title">Neal Zheng</h1>
+      <p class="hero__lede" data-i18n="hero.lede">I make small things for the screens I spend my days with: a calmer tab bar for Chrome, party games for the browser, a wasteland terminal, and pixel toys for a pocket computer.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#projects" data-i18n="hero.cta">Browse projects</a>
+        <a class="btn btn--ghost" href="https://github.com/winzipsdo" data-i18n="hero.github">Open GitHub profile</a>
+      </div>
+      <p class="hero__clock" id="clock" hidden>
+        <span data-i18n="hero.clock">Local time in Singapore</span>
+        <time class="num" id="clock-time"></time>
+      </p>
+    </section>
+
+    <section class="section wrap" id="projects" aria-labelledby="projects-title">
+      <header class="section__head">
+        <h2 class="section__title" id="projects-title" data-i18n="projects.title">Pinned projects</h2>
+        <p class="section__lede" data-i18n="projects.lede">The five repositories I keep pinned on GitHub, in the same order.</p>
+      </header>
+      <ol class="projects" id="project-list" role="list"></ol>
+      <noscript>
+        <ul class="projects-fallback">
+          <li><a href="https://github.com/winzipsdo/partyjs">partyjs</a>: party game tools.</li>
+          <li><a href="https://github.com/winzipsdo/sweeping-monk">sweeping-monk</a>: Arc-style vertical tabs sidebar for Chrome.</li>
+          <li><a href="https://github.com/winzipsdo/ghostty-starship-wasteland">ghostty-starship-wasteland</a>: Pip-Boy phosphor terminal theme for Ghostty and Starship.</li>
+          <li><a href="https://github.com/winzipsdo/cardputer-jet">cardputer-jet</a>: MOONSKIM, a pixel-art fighter jet for M5Stack Cardputer-Adv.</li>
+          <li><a href="https://github.com/winzipsdo/cardputer-vinyl">cardputer-vinyl</a>: a sprite-stacked vinyl record player for M5Stack Cardputer-Adv.</li>
+        </ul>
+      </noscript>
+    </section>
+
+    <section class="section wrap" id="idle" aria-labelledby="idle-title">
+      <header class="section__head">
+        <h2 class="section__title" id="idle-title" data-i18n="idle.title">Idle</h2>
+        <p class="section__lede" data-i18n="idle.lede">This page began as a place to stare into space. The lyrics stayed.</p>
+      </header>
+      <figure class="lyric" id="lyric" lang="zh-CN">
+        <blockquote class="lyric__text" id="lyric-text">
+          <p>我把你画成花</p>
+          <p>未开的一朵花</p>
+          <p>再把思念一点一滴</p>
+          <p>画成雨落下</p>
+        </blockquote>
+        <figcaption class="lyric__source" id="lyric-source">画 · 邓紫棋</figcaption>
+      </figure>
+      <div class="lyric__controls" id="lyric-controls" hidden>
+        <button class="btn btn--ghost btn--small" type="button" id="lyric-next" data-i18n="idle.next">Next line</button>
+        <button class="btn btn--ghost btn--small" type="button" id="lyric-pause">Pause</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <div class="site-footer__inner">
+      <p>© <span id="year">2026</span> Neal Zheng</p>
+      <p>
+        <span data-i18n="footer.colophon">Plain HTML, CSS and JavaScript. No build step, no dependencies.</span>
+        <span data-i18n="footer.kami">Typeset after</span> <a class="inline-link" href="https://github.com/tw93/Kami">Kami</a><span data-i18n="footer.end">.</span>
+      </p>
+      <p><a class="inline-link" href="bom.html" data-i18n="footer.bom">Browser info</a></p>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/songs.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

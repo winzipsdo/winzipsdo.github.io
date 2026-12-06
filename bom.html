@@ -1,117 +1,167 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="X-UA-Compatible" content="ie=edge">
-  <!-- QQ share start -->
-  <meta itemprop="name" content="BOM Test" />
-  <meta itemprop="image" content="https://winzipsdo.github.io/share-img.jpg" />
-  <meta name="description" itemprop="description" content="Browser Object Model Test" />
-  <!-- QQ share end -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Browser info · Neal Zheng</title>
+  <meta name="description" content="What this browser reports about its viewport, screen, navigator and location.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f4ed" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.ico">
 
-  <!-- open graph data start -->
-  <meta property="og:title" content="BOM Test" />
-  <meta property="og:url" content="http://www.example.com/" />
-  <meta property="og:image" content="https://winzipsdo.github.io/share-img.jpg" />
-  <meta property="og:description" content="Browser Object Model Test" />
-  <!-- open graph data end -->
+  <!-- QQ / 微信 分享 -->
+  <meta itemprop="name" content="Browser info">
+  <meta itemprop="image" content="https://winzipsdo.github.io/share-img.jpg">
+  <meta itemprop="description" content="Browser Object Model test">
 
-  <title>BOM Test</title>
-  <style>
-    body {
-      font-family: Serif, sans-serif;
-      background-color: #F7F6F7;
-    }
+  <!-- Open Graph -->
+  <meta property="og:title" content="Browser info">
+  <meta property="og:url" content="https://winzipsdo.github.io/bom.html">
+  <meta property="og:image" content="https://winzipsdo.github.io/share-img.jpg">
+  <meta property="og:description" content="Browser Object Model test">
 
-    #list {
-      width: 1080px;
-      margin: auto;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
-    #list>dt {
-      font-size: 1.2em;
-      font-weight: bold;
-      margin: 1em;
-    }
-
-    #list>dd {
-      -webkit-margin-start: 0;
-      background-color: #21222A;
-      color: #81D7F7;
-      border-radius: 5px;
-      padding: 0.5em;
-      margin: 0.5em 1em;
-      word-break: break-all;
-      word-wrap: break-word;
-    }
-
-    @media screen and (max-width: 1000px) {
-      #list {
-        width: 100%;
-        align-items: center;
-      }
-
-      #list>dt {
-        padding: 0;
-        margin: 0.5em 0;
-      }
-
-      #list>dd {
-        padding: 1em;
-        margin: 0.5em 0;
-      }
-    }
-  </style>
-</head>
-
-<body>
-  <dl id="list">
-  </dl>
   <script>
-    let root = document.querySelector("#list");
-    root.appendItem = function (propName, propValue) {
-      let dt = document.createElement("dt");
-      dt.innerHTML = propName;
-      this.appendChild(dt);
-      let dd = document.createElement("dd");
-      dd.innerHTML = propValue;
-      this.appendChild(dd);
-    };
-    // viewport start
-    root.appendItem("viewport width", document.documentElement.clientWidth);
-    root.appendItem("viewport height", document.documentElement.clientHeight);
-    // viewport end
-    // window start
-    root.appendItem("window.innerWidth", window.innerWidth);
-    root.appendItem("window.outerWidth", window.outerWidth);
-    root.appendItem("window.clientWidth", window.clientWidth);
-    root.appendItem("window.devicePixelRatio", window.devicePixelRatio);
-    // window end
-    // screen start
-    root.appendItem("window.screen.width", window.screen.width);
-    root.appendItem("window.screen.height", window.screen.height);
-    // screen end
-    // navigator start
-    root.appendItem("window.navigator.userAgent", window.navigator.userAgent);
-    root.appendItem("window.navigator.platform", window.navigator.platform);
-    root.appendItem("window.navigator.language", window.navigator.language);
-    root.appendItem("window.navigator.cookieEnabled", window.navigator.cookieEnabled);
-    root.appendItem("window.navigator.onLine", window.navigator.onLine);
-    // navigator end
-    // location start
-    root.appendItem("window.location.href", window.location.href);
-    root.appendItem("window.location.protocol", window.location.protocol);
-    root.appendItem("window.location.host", window.location.host);
-    root.appendItem("window.location.port", window.location.port);
-    root.appendItem("window.location.pathname", window.location.pathname);
-    root.appendItem("window.location.search", window.location.search);
-    // location end
+    (function () {
+      try {
+        var theme = localStorage.getItem('theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header wrap">
+    <a class="wordmark" href="./">
+      <img class="wordmark__avatar" src="share-img.jpg" alt="" width="32" height="32">
+      <span>Neal Zheng</span>
+    </a>
+  </header>
+
+  <main class="wrap page">
+    <p class="eyebrow">Browser Object Model</p>
+    <h1 class="page__title">Browser info</h1>
+    <p class="section__lede">What this browser reports about its viewport, screen, navigator and location. Useful for checking in-app browsers and share previews. Viewport values update when the window resizes.</p>
+    <div id="bom"></div>
+    <noscript><p class="section__lede">This page reads its values with JavaScript.</p></noscript>
+  </main>
+
+  <footer class="site-footer wrap">
+    <div class="site-footer__inner">
+      <p><a class="inline-link" href="./">Back to the homepage</a></p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function read(fn) {
+        try {
+          var value = fn();
+          if (value === undefined) return 'undefined';
+          if (value === null) return 'null';
+          if (Array.isArray(value)) return value.join(', ');
+          return String(value);
+        } catch (e) {
+          return 'unavailable';
+        }
+      }
+
+      function media(query) {
+        return function () { return window.matchMedia(query).matches; };
+      }
+
+      var GROUPS = [
+        ['Viewport', [
+          ['documentElement.clientWidth', function () { return document.documentElement.clientWidth; }],
+          ['documentElement.clientHeight', function () { return document.documentElement.clientHeight; }],
+          ['window.innerWidth', function () { return window.innerWidth; }],
+          ['window.innerHeight', function () { return window.innerHeight; }],
+          ['window.outerWidth', function () { return window.outerWidth; }],
+          ['window.outerHeight', function () { return window.outerHeight; }],
+          ['window.devicePixelRatio', function () { return window.devicePixelRatio; }],
+        ]],
+        ['Screen', [
+          ['screen.width', function () { return screen.width; }],
+          ['screen.height', function () { return screen.height; }],
+          ['screen.availWidth', function () { return screen.availWidth; }],
+          ['screen.availHeight', function () { return screen.availHeight; }],
+          ['screen.colorDepth', function () { return screen.colorDepth; }],
+        ]],
+        ['Navigator', [
+          ['navigator.userAgent', function () { return navigator.userAgent; }],
+          ['navigator.platform', function () { return navigator.platform; }],
+          ['navigator.language', function () { return navigator.language; }],
+          ['navigator.languages', function () { return navigator.languages; }],
+          ['navigator.cookieEnabled', function () { return navigator.cookieEnabled; }],
+          ['navigator.onLine', function () { return navigator.onLine; }],
+          ['navigator.hardwareConcurrency', function () { return navigator.hardwareConcurrency; }],
+          ['navigator.maxTouchPoints', function () { return navigator.maxTouchPoints; }],
+        ]],
+        ['Preferences', [
+          ['prefers-color-scheme: dark', media('(prefers-color-scheme: dark)')],
+          ['prefers-reduced-motion: reduce', media('(prefers-reduced-motion: reduce)')],
+          ['pointer: coarse', media('(pointer: coarse)')],
+        ]],
+        ['Location', [
+          ['location.href', function () { return location.href; }],
+          ['location.protocol', function () { return location.protocol; }],
+          ['location.host', function () { return location.host; }],
+          ['location.port', function () { return location.port; }],
+          ['location.pathname', function () { return location.pathname; }],
+          ['location.search', function () { return location.search; }],
+          ['location.hash', function () { return location.hash; }],
+        ]],
+      ];
+
+      var root = document.getElementById('bom');
+      var cells = [];
+
+      GROUPS.forEach(function (group) {
+        var section = document.createElement('section');
+        section.className = 'bom__group';
+        var title = document.createElement('h2');
+        title.className = 'bom__title';
+        title.textContent = group[0];
+        section.appendChild(title);
+
+        var table = document.createElement('table');
+        table.className = 'kami-table';
+        var body = document.createElement('tbody');
+        group[1].forEach(function (row) {
+          var tr = document.createElement('tr');
+          var th = document.createElement('th');
+          th.scope = 'row';
+          var code = document.createElement('code');
+          code.textContent = row[0];
+          th.appendChild(code);
+          var td = document.createElement('td');
+          td.textContent = read(row[1]);
+          cells.push([td, row[1]]);
+          tr.appendChild(th);
+          tr.appendChild(td);
+          body.appendChild(tr);
+        });
+        table.appendChild(body);
+        section.appendChild(table);
+        root.appendChild(section);
+      });
+
+      function refresh() {
+        cells.forEach(function (cell) { cell[0].textContent = read(cell[1]); });
+      }
+
+      var pending = 0;
+      window.addEventListener('resize', function () {
+        cancelAnimationFrame(pending);
+        pending = requestAnimationFrame(refresh);
+      });
+      window.addEventListener('hashchange', refresh);
+      window.addEventListener('online', refresh);
+      window.addEventListener('offline', refresh);
+    })();
   </script>
 </body>
-
 </html>

@@ -1,21 +1,44 @@
 # winzipsdo.github.io
 
-## Project setup
+Neal Zheng 的个人主页：<https://winzipsdo.github.io/>
+
+内容是我在 GitHub 上置顶的几个仓库，外加一块原来就有的“发呆”歌词区。样式参照 [Kami](https://github.com/tw93/Kami)：暖色纸底、唯一的墨蓝强调色、衬线字体承担层级、暖灰、不用硬阴影。
+
+## 零依赖
+
+纯 HTML、CSS 和原生 JavaScript：没有 `package.json`，没有 `node_modules`，没有构建步骤，也不加载任何第三方脚本、字体或统计代码。推到 `master` 分支，GitHub Pages 直接发布仓库根目录。
+
+## 目录
+
 ```
-npm install
+index.html          主页
+bom.html            浏览器信息页（视口、屏幕、navigator、location）
+404.html            GitHub Pages 的 404 页面
+assets/css/style.css  全部样式，顶部是 Kami 的颜色变量和深色主题
+assets/js/data.js   置顶项目、界面文案（中英）
+assets/js/songs.js  发呆用的歌词
+assets/js/main.js   语言/主题切换、渲染项目、GitHub 实时数据、新加坡时间、歌词轮播
+favicon.ico, share-img.jpg  图标与分享图
+.nojekyll           让 GitHub Pages 跳过 Jekyll，原样发布
 ```
 
-### Compiles and hot-reloads for development
-```
-npm run serve
+## 本地预览
+
+直接双击 `index.html` 就能看（脚本不是 ES module，`file://` 下也能跑）。如果想要和线上一致的环境：
+
+```sh
+python3 -m http.server 8000
+# 打开 http://localhost:8000
 ```
 
-### Compiles and minifies for production
-```
-npm run build
-```
+## 改置顶项目
 
-### Lints and fixes files
-```
-npm run lint
-```
+GitHub 没有不登录就能读“置顶仓库”的公开接口，所以列表写在 `assets/js/data.js` 的 `PROJECTS` 里，顺序就是页面上的顺序。换了置顶之后改这个数组即可，每一项的中英文案都在里面。
+
+`stars`、`forks`、`pushedAt` 只是兜底值：页面打开时会请求 `api.github.com/repos/winzipsdo/<repo>` 拿最新数字，结果在 `localStorage` 里缓存一小时（未登录的 API 每小时只有 60 次额度）；请求失败就显示兜底值。
+
+## 小功能
+
+- 中英文切换：默认跟随浏览器语言，选择会记在 `localStorage`。
+- 浅色/深色主题：默认跟随系统；手动切换成和系统不同的主题时才会记住。
+- 歌词每 6 秒换一句；鼠标停在歌词上、页面在后台或歌词不在屏幕里时暂停，也可以手动暂停。开启“减少动态效果”时不做淡入淡出。
