@@ -5,14 +5,19 @@
 (function () {
   'use strict';
 
+  var root = document.documentElement;
   var SITE = window.SITE;
   var PROJECTS = window.PROJECTS || [];
   var I18N = window.I18N;
   var SONGS = window.SONGS || [];
-  if (!SITE || !I18N) return;
+  if (!SITE || !I18N) {
+    // 数据没加载到：退回静态内容（英文 + 无脚本时的项目列表）
+    root.classList.remove('js', 'i18n-pending');
+    return;
+  }
 
-  var root = document.documentElement;
-  var lang = /^zh/i.test(root.lang) ? 'zh' : 'en';
+  // 头部内联脚本把语言记在 data-lang 上，这里接着用
+  var lang = (root.getAttribute('data-lang') || root.lang) === 'zh' ? 'zh' : 'en';
 
   var $ = function (selector) { return document.querySelector(selector); };
   var $$ = function (selector) { return Array.prototype.slice.call(document.querySelectorAll(selector)); };
@@ -89,16 +94,20 @@
   function formatUpdated(iso) {
     var then = Date.parse(iso);
     if (isNaN(then)) return null;
-    var diff = then - Date.now();
+    // 推送时间不会在未来；本机时钟稍慢时按“刚刚”处理，不显示“5 分钟后”
+    var diff = Math.min(0, then - Date.now());
     var minutes = Math.round(diff / 6e4);
     var hours = Math.round(diff / 36e5);
     var days = Math.round(diff / 864e5);
     // 先取整再比较，避免出现“60 分钟前”“24 小时前”这种该进位的说法
     if (typeof Intl.RelativeTimeFormat === 'function' && Math.abs(days) < 30) {
       var rtf = new Intl.RelativeTimeFormat(locale(), { numeric: 'auto' });
-      if (Math.abs(minutes) < 60) return rtf.format(minutes, 'minute');
-      if (Math.abs(hours) < 24) return rtf.format(hours, 'hour');
-      return rtf.format(days, 'day');
+      var text;
+      if (Math.abs(minutes) < 60) text = rtf.format(minutes, 'minute');
+      else if (Math.abs(hours) < 24) text = rtf.format(hours, 'hour');
+      else text = rtf.format(days, 'day');
+      // 中文里数字和汉字之间留空格，和页面其他文案一致：“5天前”→“5 天前”
+      return lang === 'zh' ? text.replace(/(\d)(?=[^\d\s])/g, '$1 ') : text;
     }
     return new Intl.DateTimeFormat(locale(), { year: 'numeric', month: 'short', day: 'numeric' }).format(then);
   }
@@ -140,8 +149,11 @@
     });
   }
 
-  function linkItem(href, label) {
-    return h('li', null, [h('a', { href: href }, [label, arrowIcon()])]);
+  function linkItem(href, label, repo) {
+    // 五个“源码”链接在读屏的链接列表里要能区分，补上看不见的仓库名
+    return h('li', null, [
+      h('a', { href: href }, [label, h('span', { class: 'sr-only', text: t('link.context', { repo: repo }) }), arrowIcon()]),
+    ]);
   }
 
   function renderProject(project) {
@@ -151,9 +163,9 @@
     var head = h('div', { class: 'project__head' }, [
       h('h3', { class: 'project__name', id: headingId }, [h('a', { href: repoUrl, text: project.repo })]),
       project.alias
-        ? h('p', { class: 'project__alias', lang: CJK.test(project.alias) ? 'zh-CN' : 'en' }, [
+        ? h('p', { class: 'project__alias' }, [
             h('span', { class: 'sr-only', text: t('meta.alias') + ' ' }),
-            project.alias,
+            h('span', { lang: CJK.test(project.alias) ? 'zh-CN' : 'en', text: project.alias }),
           ])
         : null,
       h('p', { class: 'project__kind', text: pick(project.kind) }),
@@ -170,12 +182,12 @@
 
     var tags = project.tags && project.tags.length
       ? h('ul', { class: 'tags', role: 'list' }, project.tags.map(function (tag) {
-          return h('li', { class: 'tag', text: tag });
+          return h('li', { class: 'tag', text: pick(tag) });
         }))
       : null;
 
-    var links = [linkItem(repoUrl, t('link.source'))].concat((project.links || []).map(function (link) {
-      return linkItem(link.href, t('link.' + link.kind));
+    var links = [linkItem(repoUrl, t('link.source'), project.repo)].concat((project.links || []).map(function (link) {
+      return linkItem(link.href, t('link.' + link.kind), project.repo);
     }));
 
     var meta = h('p', { class: 'project__meta', 'data-repo': project.repo });
@@ -198,6 +210,8 @@
   function renderProjects() {
     var list = $('#project-list');
     if (!list) return;
+    var fallback = $('#projects-fallback');
+    if (fallback) fallback.parentNode.removeChild(fallback);
     var frag = document.createDocumentFragment();
     PROJECTS.forEach(function (project) { frag.appendChild(renderProject(project)); });
     while (list.firstChild) list.removeChild(list.firstChild);
@@ -240,7 +254,9 @@
     if (cached && cached.data && typeof cached.data === 'object') {
       liveStats = cached.data;
       refreshMeta();
-      if (typeof cached.time === 'number' && Date.now() - cached.time < STATS_TTL) return;
+      var age = Date.now() - cached.time;
+      // age < 0 说明缓存时间在未来（本机时钟被改过），当作过期
+      if (typeof cached.time === 'number' && age >= 0 && age < STATS_TTL) return;
     }
     if (typeof fetch !== 'function') return;
 
@@ -255,7 +271,11 @@
           data[PROJECTS[i].repo] = liveStats[PROJECTS[i].repo];
         }
       });
-      if (!got) return; // 全部失败（离线或被限流）：保留现有数字
+      if (!got) {
+        // 全部失败（离线、被墙或被限流）：保留现有数字，15 分钟后再试，别每次刷新都打 5 个请求
+        writeStore(STATS_KEY, JSON.stringify({ time: Date.now() - STATS_TTL + 15 * 6e4, data: liveStats }));
+        return;
+      }
       liveStats = data;
       writeStore(STATS_KEY, JSON.stringify({ time: Date.now(), data: data }));
       refreshMeta();
@@ -322,6 +342,7 @@
     updateThemeUI();
     updatePauseButton();
     updateClock();
+    root.classList.remove('i18n-pending');
   }
 
   /* ---------- 新加坡时间 ---------- */
@@ -391,19 +412,28 @@
     lyricIndex = index;
   }
 
+  function announceSong(index) {
+    var status = $('#lyric-status');
+    var song = SONGS[index];
+    if (status && song) status.textContent = song.text.join('，') + '。' + song.title + '，' + song.author;
+  }
+
   function showSong(index, fromUser) {
     if (!lyricFigure) return;
-    // 自动轮播不打扰读屏；用户点“换一句”时才朗读新歌词
-    lyricFigure.setAttribute('aria-live', fromUser ? 'polite' : 'off');
     clearTimeout(lyricSwap);
+    var swap = function () {
+      paintSong(index);
+      // 自动轮播不打扰读屏；用户点“换一句”时才通过 role=status 念出新歌词
+      if (fromUser) announceSong(index);
+    };
     var wait = fadeDuration();
     if (!wait) {
-      paintSong(index);
+      swap();
       return;
     }
     lyricFigure.classList.add('is-fading');
     lyricSwap = setTimeout(function () {
-      paintSong(index);
+      swap();
       lyricFigure.classList.remove('is-fading');
     }, wait);
   }
@@ -445,11 +475,14 @@
       scheduleLyric();
     });
 
-    lyricFigure.addEventListener('mouseenter', function () {
+    // 只有真鼠标悬停才暂停；触屏点一下会模拟 mouseenter 却没有 mouseleave，会让轮播一直停着
+    lyricFigure.addEventListener('pointerenter', function (event) {
+      if (event.pointerType !== 'mouse') return;
       lyricHovered = true;
       scheduleLyric();
     });
-    lyricFigure.addEventListener('mouseleave', function () {
+    lyricFigure.addEventListener('pointerleave', function (event) {
+      if (event.pointerType !== 'mouse') return;
       lyricHovered = false;
       scheduleLyric();
     });
@@ -494,6 +527,11 @@
       if (darkQuery.addEventListener) darkQuery.addEventListener('change', onSystemChange);
       else if (darkQuery.addListener) darkQuery.addListener(onSystemChange);
     }
+
+    // 页面在后台放久了，“x 小时前更新”会过时；切回来时刷新一下
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) refreshMeta();
+    });
 
     var year = $('#year');
     if (year) year.textContent = String(new Date().getFullYear());

@@ -18,6 +18,7 @@ assets/css/style.css  全部样式，顶部是 Kami 的颜色变量和深色主�
 assets/js/data.js   置顶项目、界面文案（中英）
 assets/js/songs.js  发呆用的歌词
 assets/js/main.js   语言/主题切换、渲染项目、GitHub 实时数据、新加坡时间、歌词轮播
+assets/img/avatar.png  页眉小头像（从 share-img.jpg 裁出来的 64×64）
 favicon.ico, share-img.jpg  图标与分享图
 .nojekyll           让 GitHub Pages 跳过 Jekyll，原样发布
 ```
@@ -33,7 +34,11 @@ python3 -m http.server 8000
 
 ## 改置顶项目
 
-GitHub 没有不登录就能读“置顶仓库”的公开接口，所以列表写在 `assets/js/data.js` 的 `PROJECTS` 里，顺序就是页面上的顺序。换了置顶之后改这个数组即可，每一项的中英文案都在里面。
+GitHub 没有不登录就能读“置顶仓库”的公开接口，所以列表是手写的。换了置顶之后要改这几处：
+
+1. `assets/js/data.js` 的 `PROJECTS`：顺序就是页面上的顺序，每一项的中英文案都在里面。
+2. 同一个文件 `I18N` 里的 `hero.lede` 和 `meta.description`（中英各一份）：这两句概括了现在的几个项目。
+3. `index.html` 里对应的英文原文（`hero.lede` 那段和 `<meta name="description">`），以及 `#projects-fallback` 列表（没有 JS 时显示）。
 
 `stars`、`forks`、`pushedAt` 只是兜底值：页面打开时会请求 `api.github.com/repos/winzipsdo/<repo>` 拿最新数字，结果在 `localStorage` 里缓存一小时（未登录的 API 每小时只有 60 次额度）；请求失败就显示兜底值。
 
@@ -42,3 +47,4 @@ GitHub 没有不登录就能读“置顶仓库”的公开接口，所以列表�
 - 中英文切换：默认跟随浏览器语言，选择会记在 `localStorage`。
 - 浅色/深色主题：默认跟随系统；手动切换成和系统不同的主题时才会记住。
 - 歌词每 6 秒换一句；鼠标停在歌词上、页面在后台或歌词不在屏幕里时暂停，也可以手动暂停。开启“减少动态效果”时不做淡入淡出。
+- 脚本加载失败或禁用 JS 时，仍然显示英文内容和一份简单的项目链接列表。

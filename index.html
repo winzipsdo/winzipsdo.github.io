@@ -29,14 +29,24 @@
   <script>
     (function () {
       var root = document.documentElement;
+      var theme = null;
+      var lang = null;
       try {
-        var theme = localStorage.getItem('theme');
-        if (theme === 'light' || theme === 'dark') root.setAttribute('data-theme', theme);
-        var lang = localStorage.getItem('lang');
-        if (lang !== 'en' && lang !== 'zh') lang = /^zh\b/i.test(navigator.language || '') ? 'zh' : 'en';
-        root.lang = lang === 'zh' ? 'zh-CN' : 'en';
-      } catch (e) { /* 隐私模式下 localStorage 可能不可用，用默认值即可 */ }
+        theme = localStorage.getItem('theme');
+        lang = localStorage.getItem('lang');
+      } catch (e) { /* 隐私模式下 localStorage 可能不可用：跟随系统主题和浏览器语言 */ }
+      if (theme === 'light' || theme === 'dark') root.setAttribute('data-theme', theme);
+      if (lang !== 'en' && lang !== 'zh') lang = /^zh\b/i.test(navigator.language || '') ? 'zh' : 'en';
+      // 先只记下语言；<html lang> 等 main.js 换好文字时再一起改。
+      // 中文访客在换好之前先隐藏待翻译的文字；脚本加载失败时 DOMContentLoaded 兜底恢复。
+      root.setAttribute('data-lang', lang);
       root.classList.add('js');
+      if (lang === 'zh') {
+        root.classList.add('i18n-pending');
+        document.addEventListener('DOMContentLoaded', function () {
+          root.classList.remove('i18n-pending');
+        });
+      }
     })();
   </script>
   <link rel="stylesheet" href="assets/css/style.css">
@@ -46,7 +56,7 @@
 
   <header class="site-header wrap">
     <a class="wordmark" href="./" aria-label="Neal Zheng, home" data-i18n-attr="aria-label:a11y.home">
-      <img class="wordmark__avatar" src="share-img.jpg" alt="" width="32" height="32">
+      <img class="wordmark__avatar" src="assets/img/avatar.png" alt="" width="32" height="32">
       <span>Neal Zheng</span>
     </a>
     <nav class="nav-pill" aria-label="Sections" data-i18n-attr="aria-label:nav.label">
@@ -65,7 +75,7 @@
 
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
-      <p class="eyebrow" data-i18n="hero.eyebrow">@winzipsdo · Singapore</p>
+      <p class="eyebrow"><span class="eyebrow__handle">@winzipsdo</span> · <span data-i18n="hero.place">Singapore</span></p>
       <h1 class="hero__title" id="hero-title">Neal Zheng</h1>
       <p class="hero__lede" data-i18n="hero.lede">I make small things for the screens I spend my days with: a calmer tab bar for Chrome, party games for the browser, a wasteland terminal, and pixel toys for a pocket computer.</p>
       <div class="hero__actions">
@@ -81,18 +91,17 @@
     <section class="section wrap" id="projects" aria-labelledby="projects-title">
       <header class="section__head">
         <h2 class="section__title" id="projects-title" data-i18n="projects.title">Pinned projects</h2>
-        <p class="section__lede" data-i18n="projects.lede">The five repositories I keep pinned on GitHub, in the same order.</p>
+        <p class="section__lede" data-i18n="projects.lede">The repositories pinned on my GitHub profile, in the order they appear there.</p>
       </header>
       <ol class="projects" id="project-list" role="list"></ol>
-      <noscript>
-        <ul class="projects-fallback">
-          <li><a href="https://github.com/winzipsdo/partyjs">partyjs</a>: party game tools.</li>
-          <li><a href="https://github.com/winzipsdo/sweeping-monk">sweeping-monk</a>: Arc-style vertical tabs sidebar for Chrome.</li>
-          <li><a href="https://github.com/winzipsdo/ghostty-starship-wasteland">ghostty-starship-wasteland</a>: Pip-Boy phosphor terminal theme for Ghostty and Starship.</li>
-          <li><a href="https://github.com/winzipsdo/cardputer-jet">cardputer-jet</a>: MOONSKIM, a pixel-art fighter jet for M5Stack Cardputer-Adv.</li>
-          <li><a href="https://github.com/winzipsdo/cardputer-vinyl">cardputer-vinyl</a>: a sprite-stacked vinyl record player for M5Stack Cardputer-Adv.</li>
-        </ul>
-      </noscript>
+      <!-- 没有 JS 或脚本加载失败时显示；main.js 渲染完会把它删掉 -->
+      <ul class="projects-fallback" id="projects-fallback">
+        <li><a href="https://github.com/winzipsdo/partyjs">partyjs</a>: party games in the browser.</li>
+        <li><a href="https://github.com/winzipsdo/sweeping-monk">sweeping-monk</a>: Arc-style vertical tabs for Chrome.</li>
+        <li><a href="https://github.com/winzipsdo/ghostty-starship-wasteland">ghostty-starship-wasteland</a>: a Pip-Boy phosphor theme for Ghostty and Starship.</li>
+        <li><a href="https://github.com/winzipsdo/cardputer-jet">cardputer-jet</a>: MOONSKIM, a voxel fighter jet for the M5Stack Cardputer-Adv.</li>
+        <li><a href="https://github.com/winzipsdo/cardputer-vinyl">cardputer-vinyl</a>: a sprite-stacked vinyl player for the M5Stack Cardputer-Adv.</li>
+      </ul>
     </section>
 
     <section class="section wrap" id="idle" aria-labelledby="idle-title">
@@ -100,6 +109,10 @@
         <h2 class="section__title" id="idle-title" data-i18n="idle.title">Idle</h2>
         <p class="section__lede" data-i18n="idle.lede">This page began as a place to stare into space. The lyrics stayed.</p>
       </header>
+      <div class="lyric__controls" id="lyric-controls" hidden>
+        <button class="btn btn--ghost btn--small" type="button" id="lyric-next" data-i18n="idle.next">Another lyric</button>
+        <button class="btn btn--ghost btn--small" type="button" id="lyric-pause">Pause</button>
+      </div>
       <figure class="lyric" id="lyric" lang="zh-CN">
         <blockquote class="lyric__text" id="lyric-text">
           <p>我把你画成花</p>
@@ -109,10 +122,8 @@
         </blockquote>
         <figcaption class="lyric__source" id="lyric-source">画 · 邓紫棋</figcaption>
       </figure>
-      <div class="lyric__controls" id="lyric-controls" hidden>
-        <button class="btn btn--ghost btn--small" type="button" id="lyric-next" data-i18n="idle.next">Next line</button>
-        <button class="btn btn--ghost btn--small" type="button" id="lyric-pause">Pause</button>
-      </div>
+      <!-- 只有点“换一句”时才写入，读屏软件会念出新歌词；自动轮播不打扰 -->
+      <p class="sr-only" id="lyric-status" role="status" lang="zh-CN"></p>
     </section>
   </main>
 
@@ -120,15 +131,15 @@
     <div class="site-footer__inner">
       <p>© <span id="year">2026</span> Neal Zheng</p>
       <p>
-        <span data-i18n="footer.colophon">Plain HTML, CSS and JavaScript. No build step, no dependencies.</span>
-        <span data-i18n="footer.kami">Typeset after</span> <a class="inline-link" href="https://github.com/tw93/Kami">Kami</a><span data-i18n="footer.end">.</span>
+        <span data-i18n="footer.colophon">Plain HTML, CSS and JavaScript. No build step, no dependencies.</span><span data-i18n="footer.kami"> Typeset after</span> <a class="inline-link" href="https://github.com/tw93/Kami">Kami</a><span data-i18n="footer.end">.</span>
       </p>
       <p><a class="inline-link" href="bom.html" data-i18n="footer.bom">Browser info</a></p>
     </div>
   </footer>
 
-  <script src="assets/js/data.js" defer></script>
+  <!-- 脚本加载失败时去掉 .js，让上面的静态项目列表显示出来 -->
+  <script src="assets/js/data.js" defer onerror="document.documentElement.classList.remove('js')"></script>
   <script src="assets/js/songs.js" defer></script>
-  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/main.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

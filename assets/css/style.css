@@ -1,6 +1,7 @@
 /*
  * 样式参照 Kami（https://github.com/tw93/Kami）：
  * 暖色羊皮纸底、唯一的墨蓝强调色、衬线字体承担层级、暖灰、无硬阴影。
+ * 字号只用 Kami 的阶梯：96 / 32 / 26 / 22 / 21 / 20 / 16 / 15 / 14 / 13 / 12。
  */
 
 /* ---------- Tokens ---------- */
@@ -47,7 +48,7 @@
   --serif: var(--serif-en);
   --mono: "JetBrains Mono", "SF Mono", ui-monospace, "Fira Code", Consolas, Monaco, var(--cjk-serif), monospace;
 
-  /* 版心 */
+  /* 版心与节奏（4px 网格） */
   --max: 1120px;
   --pad: 64px;
   --section-gap: 96px;
@@ -143,6 +144,11 @@ body {
   letter-spacing: 0.02em;
 }
 
+/* 中文访客：在 main.js 换好文字之前先隐藏英文原文，避免闪一下 */
+.i18n-pending [data-i18n] {
+  visibility: hidden;
+}
+
 h1,
 h2,
 h3,
@@ -181,13 +187,15 @@ a {
   text-decoration: none;
 }
 
-a:hover {
-  color: var(--accent-hover);
-}
-
 button {
   font: inherit;
   letter-spacing: inherit;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  letter-spacing: 0;
 }
 
 ::selection {
@@ -269,33 +277,28 @@ button {
   gap: 10px;
   justify-self: start;
   color: var(--text);
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 500;
   letter-spacing: 0;
-}
-
-.wordmark:hover {
-  color: var(--text);
 }
 
 .wordmark__avatar {
   width: 32px;
   height: 32px;
+  border: 1px solid var(--hairline);
   border-radius: 8px;
+  background: var(--surface);
   object-fit: cover;
-  /* 黑白像素头像叠在纸色上，白底会被“吃”成纸的颜色 */
-  mix-blend-mode: multiply;
 }
 
+/* 头像是浅灰底的像素画，深色主题里压暗一点免得刺眼 */
 :root[data-theme="dark"] .wordmark__avatar {
-  filter: invert(1) sepia(0.15);
-  mix-blend-mode: screen;
+  filter: brightness(0.82);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .wordmark__avatar {
-    filter: invert(1) sepia(0.15);
-    mix-blend-mode: screen;
+    filter: brightness(0.82);
   }
 }
 
@@ -319,11 +322,6 @@ button {
   white-space: nowrap;
 }
 
-.nav-pill a:hover {
-  background: var(--surface-hover);
-  color: var(--text);
-}
-
 .site-header__tools {
   grid-area: tools;
   display: inline-flex;
@@ -344,11 +342,6 @@ button {
   font-weight: 500;
   line-height: 1;
   cursor: pointer;
-}
-
-.icon-btn:hover {
-  background: var(--surface-hover);
-  color: var(--text);
 }
 
 .icon--sun {
@@ -380,7 +373,7 @@ button {
   align-items: center;
   justify-content: center;
   min-width: 158px;
-  padding: 12px 28px;
+  padding: 13px 28px;
   border: 1px solid transparent;
   border-radius: 999px;
   font-size: 15px;
@@ -396,21 +389,9 @@ button {
   color: var(--on-accent);
 }
 
-.btn--primary:hover {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
-  color: var(--on-accent);
-  transform: translateY(-1px);
-}
-
 .btn--ghost {
   background: var(--surface);
   border-color: var(--hairline);
-  color: var(--text);
-}
-
-.btn--ghost:hover {
-  background: var(--surface-hover);
   color: var(--text);
 }
 
@@ -424,10 +405,6 @@ button {
   .btn {
     transition: none;
   }
-
-  .btn--primary:hover {
-    transform: none;
-  }
 }
 
 /* ---------- Hero ---------- */
@@ -438,18 +415,24 @@ button {
 
 .eyebrow {
   color: var(--text-4);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 500;
   line-height: 1.35;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
+/* GitHub 用户名区分大小写，不跟着大写 */
+.eyebrow__handle {
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
 .hero__title {
   margin-top: 16px;
   font-size: clamp(52px, 11vw, 96px);
-  line-height: 1.05;
-  letter-spacing: -0.015em;
+  line-height: 1.1;
+  letter-spacing: 0;
 }
 
 .hero__lede {
@@ -514,7 +497,7 @@ button {
   letter-spacing: 0.04em;
 }
 
-/* ---------- Projects ---------- */
+/* ---------- Projects（Kami Features 行：200px 名称列 + 正文列） ---------- */
 
 .projects {
   padding: 0;
@@ -523,8 +506,8 @@ button {
 
 .project {
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
-  gap: 12px 40px;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 12px 36px;
   padding-block: 36px;
   border-top: 1px solid var(--rule-soft);
 }
@@ -542,10 +525,6 @@ button {
   color: var(--accent);
 }
 
-.project__name a:hover {
-  color: var(--accent-hover);
-}
-
 .project__alias {
   margin-top: 4px;
   color: var(--text-3);
@@ -561,17 +540,17 @@ button {
 
 .project__tagline {
   color: var(--text);
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 500;
-  line-height: 1.35;
+  line-height: 1.45;
 }
 
 .project__summary {
-  max-width: 40em;
+  max-width: 30em;
   margin-top: 8px;
   color: var(--text-2);
   font-size: 15px;
-  line-height: 1.6;
+  line-height: 1.55;
 }
 
 .facts {
@@ -624,12 +603,12 @@ button {
   text-transform: uppercase;
 }
 
+/* 链接一行，数据一行，每张卡片都一样 */
 .project__foot {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px 24px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
   margin-top: 24px;
 }
 
@@ -662,6 +641,7 @@ button {
   font-variant-numeric: tabular-nums lining-nums;
 }
 
+/* 没有 JS 时的项目列表；有 JS 时由 main.js 替换掉 */
 .projects-fallback {
   display: grid;
   gap: 8px;
@@ -673,25 +653,35 @@ button {
   color: var(--accent);
 }
 
-/* ---------- Idle / lyric ---------- */
-
-/* 歌词有 2 到 4 行，给整块留足高度，下面的按钮不会跟着跳 */
-.lyric {
-  min-height: 240px;
+.js .projects-fallback {
+  display: none;
 }
 
+/* ---------- Idle / lyric ---------- */
+
+.lyric__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+/* 歌词有 2 到 4 行；给整块留足高度，换歌时下面的页脚不跟着跳 */
+.lyric {
+  min-height: 220px;
+}
+
+/* Kami 引文：橄榄色，无底色、无竖线 */
 .lyric__text {
-  color: var(--text);
+  color: var(--text-3);
   font-size: 26px;
   line-height: 1.6;
   letter-spacing: 0.04em;
 }
 
 .lyric__source {
-  display: inline-block;
-  margin-top: 20px;
-  padding-top: 14px;
-  border-top: 1px solid var(--rule);
+  display: block;
+  margin-top: 16px;
   color: var(--text-4);
   font-size: 13px;
   letter-spacing: 0.04em;
@@ -714,17 +704,10 @@ button {
   }
 }
 
-.lyric__controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 28px;
-}
-
 /* ---------- Footer ---------- */
 
 .site-footer {
-  margin-top: 120px;
+  margin-top: 96px;
   padding-bottom: 48px;
   color: var(--text-4);
   font-size: 13px;
@@ -743,14 +726,9 @@ button {
 .inline-link {
   color: var(--text-2);
   text-decoration: underline;
-  text-decoration-color: var(--hairline);
+  text-decoration-color: var(--text-4);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
-}
-
-.inline-link:hover {
-  color: var(--accent);
-  text-decoration-color: currentColor;
 }
 
 /* ---------- Simple pages (bom.html, 404.html) ---------- */
@@ -761,8 +739,9 @@ button {
 
 .page__title {
   margin-top: 16px;
-  font-size: clamp(36px, 7vw, 48px);
+  font-size: clamp(32px, 7vw, 48px);
   line-height: 1.1;
+  text-wrap: balance;
 }
 
 .page .section__lede {
@@ -785,12 +764,6 @@ button {
   line-height: 1.25;
 }
 
-code {
-  font-family: var(--mono);
-  font-size: 0.9em;
-  letter-spacing: 0;
-}
-
 /* Kami 表格：只有横向细线，没有竖线、底色和外框 */
 .kami-table {
   width: 100%;
@@ -808,8 +781,9 @@ code {
   vertical-align: top;
 }
 
+/* 固定宽度刚好放下最长的属性名，五张表的值列能对齐 */
 .kami-table th {
-  width: 40%;
+  width: 18em;
   color: var(--text-2);
   font-weight: 400;
 }
@@ -820,6 +794,10 @@ code {
   overflow-wrap: anywhere;
 }
 
+.kami-table td.is-empty {
+  color: var(--text-4);
+}
+
 .kami-table th:first-child,
 .kami-table td:first-child {
   padding-left: 0;
@@ -828,6 +806,51 @@ code {
 .kami-table th:last-child,
 .kami-table td:last-child {
   padding-right: 0;
+}
+
+/* ---------- Hover：只给有鼠标的设备，触屏点完不会留着悬停色 ---------- */
+
+@media (hover: hover) {
+  a:hover {
+    color: var(--accent-hover);
+  }
+
+  .wordmark:hover {
+    color: var(--text);
+  }
+
+  .nav-pill a:hover,
+  .icon-btn:hover {
+    background: var(--surface-hover);
+    color: var(--text);
+  }
+
+  .btn--primary:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    color: var(--on-accent);
+    transform: translateY(-1px);
+  }
+
+  .btn--ghost:hover {
+    background: var(--surface-hover);
+    color: var(--text);
+  }
+
+  .project__name a:hover {
+    color: var(--accent-hover);
+  }
+
+  .inline-link:hover {
+    color: var(--accent);
+    text-decoration-color: currentColor;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: reduce) {
+  .btn--primary:hover {
+    transform: none;
+  }
 }
 
 /* ---------- Responsive ---------- */
@@ -866,6 +889,10 @@ code {
   .project__kind {
     flex-basis: 100%;
   }
+
+  .site-footer__inner {
+    flex-direction: column;
+  }
 }
 
 @media (max-width: 600px) {
@@ -875,6 +902,8 @@ code {
       "brand tools"
       "nav nav";
     row-gap: 16px;
+    /* 两行布局时让 Tab 顺序跟着视觉走：先第一行的按钮，再第二行的导航 */
+    reading-flow: grid-rows;
   }
 
   .nav-pill {
@@ -888,25 +917,25 @@ code {
     --section-gap: 56px;
   }
 
-  body {
-    font-size: 15px;
-  }
-
   .hero {
     padding-top: 40px;
   }
 
-  .hero__lede {
-    font-size: 18px;
-  }
-
+  .hero__lede,
   :root:lang(zh) .hero__lede {
-    font-size: 18px;
+    font-size: 16px;
   }
 
-  .btn {
-    min-width: 0;
-    padding: 9px 22px;
+  /* Kami 手机按钮：42px 高、两侧 22px、最小 128px；换行时铺满一行 */
+  .btn:not(.btn--small) {
+    min-width: 128px;
+    height: 42px;
+    padding: 0 22px;
+  }
+
+  .hero__actions .btn,
+  .page__actions .btn {
+    flex: 1 1 auto;
   }
 
   .project {
@@ -915,6 +944,29 @@ code {
 
   .project__name {
     font-size: 20px;
+  }
+
+  /* 数值在上、说明在下，三个指标能排成一行 */
+  .facts {
+    gap: 12px 24px;
+  }
+
+  .fact {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  .lyric {
+    min-height: 200px;
+  }
+
+  .lyric__text {
+    font-size: 22px;
+  }
+
+  .site-footer {
+    margin-top: 72px;
   }
 
   .kami-table th,
@@ -931,22 +983,6 @@ code {
 
   .kami-table td {
     padding-top: 2px;
-  }
-
-  .lyric {
-    min-height: 228px;
-  }
-
-  .lyric__text {
-    font-size: 22px;
-  }
-
-  .site-footer {
-    margin-top: 88px;
-  }
-
-  .site-footer__inner {
-    flex-direction: column;
   }
 }
 

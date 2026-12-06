@@ -13,20 +13,24 @@
   <!-- QQ / 微信 分享 -->
   <meta itemprop="name" content="Browser info">
   <meta itemprop="image" content="https://winzipsdo.github.io/share-img.jpg">
-  <meta itemprop="description" content="Browser Object Model test">
+  <meta itemprop="description" content="What this browser reports about its viewport, screen, navigator and location.">
 
   <!-- Open Graph -->
+  <meta property="og:type" content="website">
   <meta property="og:title" content="Browser info">
   <meta property="og:url" content="https://winzipsdo.github.io/bom.html">
   <meta property="og:image" content="https://winzipsdo.github.io/share-img.jpg">
-  <meta property="og:description" content="Browser Object Model test">
+  <meta property="og:description" content="What this browser reports about its viewport, screen, navigator and location.">
 
   <script>
     (function () {
-      try {
-        var theme = localStorage.getItem('theme');
-        if (theme === 'light' || theme === 'dark') document.documentElement.setAttribute('data-theme', theme);
-      } catch (e) {}
+      var theme = null;
+      try { theme = localStorage.getItem('theme'); } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') return;
+      document.documentElement.setAttribute('data-theme', theme);
+      // 主页上手动选过的主题，浏览器地址栏颜色也跟着走
+      var metas = document.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < metas.length; i++) metas[i].setAttribute('content', theme === 'dark' ? '#141413' : '#f5f4ed');
     })();
   </script>
   <link rel="stylesheet" href="assets/css/style.css">
@@ -34,7 +38,7 @@
 <body>
   <header class="site-header wrap">
     <a class="wordmark" href="./">
-      <img class="wordmark__avatar" src="share-img.jpg" alt="" width="32" height="32">
+      <img class="wordmark__avatar" src="assets/img/avatar.png" alt="" width="32" height="32">
       <span>Neal Zheng</span>
     </a>
   </header>
@@ -57,16 +61,24 @@
     (function () {
       'use strict';
 
+      var EMPTY = '(empty string)';
+
       function read(fn) {
         try {
           var value = fn();
           if (value === undefined) return 'undefined';
           if (value === null) return 'null';
           if (Array.isArray(value)) return value.join(', ');
-          return String(value);
+          return String(value) || EMPTY;
         } catch (e) {
           return 'unavailable';
         }
+      }
+
+      function fill(td, fn) {
+        var text = read(fn);
+        td.textContent = text;
+        td.classList.toggle('is-empty', text === EMPTY);
       }
 
       function media(query) {
@@ -138,7 +150,7 @@
           code.textContent = row[0];
           th.appendChild(code);
           var td = document.createElement('td');
-          td.textContent = read(row[1]);
+          fill(td, row[1]);
           cells.push([td, row[1]]);
           tr.appendChild(th);
           tr.appendChild(td);
@@ -150,7 +162,7 @@
       });
 
       function refresh() {
-        cells.forEach(function (cell) { cell[0].textContent = read(cell[1]); });
+        cells.forEach(function (cell) { fill(cell[0], cell[1]); });
       }
 
       var pending = 0;

@@ -12,10 +12,13 @@
   <link rel="icon" href="/favicon.ico">
   <script>
     (function () {
-      try {
-        var theme = localStorage.getItem('theme');
-        if (theme === 'light' || theme === 'dark') document.documentElement.setAttribute('data-theme', theme);
-      } catch (e) {}
+      var theme = null;
+      try { theme = localStorage.getItem('theme'); } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') return;
+      document.documentElement.setAttribute('data-theme', theme);
+      // 主页上手动选过的主题，浏览器地址栏颜色也跟着走
+      var metas = document.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < metas.length; i++) metas[i].setAttribute('content', theme === 'dark' ? '#141413' : '#f5f4ed');
     })();
   </script>
   <link rel="stylesheet" href="/assets/css/style.css">
@@ -23,7 +26,7 @@
 <body>
   <header class="site-header wrap">
     <a class="wordmark" href="/">
-      <img class="wordmark__avatar" src="/share-img.jpg" alt="" width="32" height="32">
+      <img class="wordmark__avatar" src="/assets/img/avatar.png" alt="" width="32" height="32">
       <span>Neal Zheng</span>
     </a>
   </header>

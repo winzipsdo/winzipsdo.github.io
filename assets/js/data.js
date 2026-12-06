@@ -1,7 +1,12 @@
 /*
- * 站点内容。改 Pin 之后只需要改这里的 PROJECTS（顺序即页面顺序）。
+ * 站点内容。改了置顶之后：
+ *   1. 改这里的 PROJECTS（顺序即页面顺序）；
+ *   2. 下面 I18N 里的 hero.lede 和 meta.description 概括了这几个项目，中英文都要跟着改；
+ *   3. index.html 里同样的英文文案（hero.lede、<meta name="description">）
+ *      和无脚本时显示的 #projects-fallback 列表也要同步。
  * stars / forks / pushedAt 是兜底值：页面打开时会尝试从 GitHub API 取最新数字，
  * 取不到（离线、限流）就显示这里的值。
+ * tags 里写字符串的会原样显示；需要翻译的写成 { en, zh }。
  */
 
 window.SITE = {
@@ -46,13 +51,13 @@ window.PROJECTS = [
     },
     summary: {
       en: 'Arc-style vertical tabs in Chrome’s side panel, split into spaces and kept in two-way sync with the tab strip. Child tabs, fallen leaves on tabs you have not opened in a while, and search across tabs and 30 days of history. Plain JS and CSS; your data stays local.',
-      zh: 'Arc 风格的 Chrome 竖向标签栏：标签按空间分组，和顶部标签栏双向同步。子标签、久未打开的标签会落叶，按 / 可搜索标签页和近 30 天的历史。原生 JS 与 CSS，数据只留在本机。',
+      zh: 'Arc 风格的 Chrome 竖向标签栏，放在侧边栏里：标签按空间分组，和 Chrome 自带的标签栏双向同步。支持子标签，久未打开的标签上会积起落叶，按 / 可搜索标签页和近 30 天的历史。原生 JS 与 CSS，数据只留在本机。',
     },
     facts: [
       { value: '0', en: 'dependencies', zh: '依赖' },
-      { value: '30', en: 'days of history search', zh: '天历史可搜' },
+      { value: '30', en: 'days of searchable history', zh: '天历史可搜索' },
     ],
-    tags: ['Manifest V3', 'Side panel', 'Vertical tabs', 'Plain JS'],
+    tags: ['Manifest V3', { en: 'Side panel', zh: '侧边栏' }, { en: 'Vertical tabs', zh: '竖向标签' }, { en: 'Plain JS', zh: '原生 JS' }],
     links: [
       { kind: 'site', href: 'https://winzipsdo.github.io/sweeping-monk/' },
       { kind: 'download', href: 'https://github.com/winzipsdo/sweeping-monk/releases/latest' },
@@ -71,10 +76,10 @@ window.PROJECTS = [
     },
     summary: {
       en: 'Green phosphor and New Vegas amber palettes for Ghostty, a matching Starship prompt, and a CRT shader with scanlines, curvature, bloom and flicker. Fan-made, inspired by Fallout.',
-      zh: '为 Ghostty 准备的绿色磷光与 New Vegas 琥珀两套配色、配套的 Starship 提示符，以及带扫描线、屏幕弧度、辉光和闪烁的 CRT 着色器。粉丝自制，灵感来自《辐射》。',
+      zh: '为 Ghostty 准备的绿色磷光与新维加斯琥珀两套配色、配套的 Starship 提示符，以及带扫描线、屏幕弧度、辉光和闪烁的 CRT 着色器。粉丝自制，灵感来自《辐射》。',
     },
     facts: [],
-    tags: ['Ghostty', 'Starship', 'GLSL', 'CRT shader'],
+    tags: ['Ghostty', 'Starship', 'GLSL', { en: 'CRT shader', zh: 'CRT 着色器' }],
     links: [],
   },
   {
@@ -113,15 +118,15 @@ window.PROJECTS = [
       zh: '一台真的能放歌的像素黑胶唱片机。',
     },
     summary: {
-      en: 'Pick an album from the shelf, watch it drop onto a spinning platter, and play FLAC, MP3 or WAV from microSD. Three visualizers, and DJ scratches on J, K and L, or by twisting the device.',
-      zh: '从唱片架上挑一张专辑，看它落到转盘上，从 microSD 卡播放 FLAC、MP3 或 WAV。三种可视化效果，按 J、K、L 搓碟，或者直接扭动机身来搓。',
+      en: 'Pick an album from the shelf, watch it drop onto a spinning platter, and play FLAC, MP3 or WAV from microSD. Three visualizers (switch with V), and DJ scratches on J, K and L, or press H and twist the device to scratch by hand.',
+      zh: '从唱片架上挑一张专辑，看它落到转盘上，从 microSD 卡播放 FLAC、MP3 或 WAV。三种可视化效果（按 V 切换），按 J、K、L 搓碟，按 H 后扭动机身还能手动搓碟。',
     },
     facts: [
       { value: '3', en: 'visualizers', zh: '种可视化' },
-      { value: '4', en: 'scratch moves', zh: '种搓碟' },
+      { value: '4', en: 'scratch moves', zh: '种搓碟手法' },
       { value: '240×135', en: 'pixels', zh: '像素' },
     ],
-    tags: ['M5Stack', 'PlatformIO', 'FLAC · MP3 · WAV', 'Sprite stacking'],
+    tags: ['M5Stack', 'PlatformIO', 'FLAC · MP3 · WAV', { en: 'Sprite stacking', zh: '切片堆叠' }],
     links: [
       { kind: 'preview', href: 'https://winzipsdo.github.io/cardputer-vinyl/' },
     ],
@@ -143,14 +148,15 @@ window.I18N = {
     'toggle.langLabel': '切换到中文',
     'toggle.toDark': 'Switch to dark theme',
     'toggle.toLight': 'Switch to light theme',
-    'hero.eyebrow': '@winzipsdo · Singapore',
+    'hero.place': 'Singapore',
     'hero.lede': 'I make small things for the screens I spend my days with: a calmer tab bar for Chrome, party games for the browser, a wasteland terminal, and pixel toys for a pocket computer.',
     'hero.cta': 'Browse projects',
     'hero.github': 'Open GitHub profile',
     'hero.clock': 'Local time in Singapore',
     'projects.title': 'Pinned projects',
-    'projects.lede': 'The five repositories I keep pinned on GitHub, in the same order.',
+    'projects.lede': 'The repositories pinned on my GitHub profile, in the order they appear there.',
     'link.source': 'Source',
+    'link.context': ' ({repo})',
     'link.play': 'Play in browser',
     'link.site': 'Website',
     'link.download': 'Download',
@@ -163,11 +169,11 @@ window.I18N = {
     'meta.alias': 'also known as',
     'idle.title': 'Idle',
     'idle.lede': 'This page began as a place to stare into space. The lyrics stayed.',
-    'idle.next': 'Next line',
+    'idle.next': 'Another lyric',
     'idle.pause': 'Pause',
     'idle.play': 'Resume',
     'footer.colophon': 'Plain HTML, CSS and JavaScript. No build step, no dependencies.',
-    'footer.kami': 'Typeset after',
+    'footer.kami': ' Typeset after',
     'footer.end': '.',
     'footer.bom': 'Browser info',
   },
@@ -181,17 +187,18 @@ window.I18N = {
     'nav.idle': '发呆',
     'nav.github': 'GitHub',
     'toggle.lang': 'EN',
-    'toggle.langLabel': 'Switch to English',
+    'toggle.langLabel': 'EN, switch to English',
     'toggle.toDark': '切换到深色主题',
     'toggle.toLight': '切换到浅色主题',
-    'hero.eyebrow': '@winzipsdo · 新加坡',
+    'hero.place': '新加坡',
     'hero.lede': '给每天对着的屏幕做点小东西：更安静的 Chrome 标签栏、浏览器里的聚会游戏、废土风的终端，还有掌上电脑里的像素玩具。',
     'hero.cta': '看看项目',
     'hero.github': '打开 GitHub 主页',
     'hero.clock': '新加坡当地时间',
     'projects.title': '置顶项目',
-    'projects.lede': '我在 GitHub 上置顶的五个仓库，顺序与主页一致。',
+    'projects.lede': '我在 GitHub 个人主页上置顶的仓库，按置顶顺序排列。',
     'link.source': '源码',
+    'link.context': '（{repo}）',
     'link.play': '在线试玩',
     'link.site': '官网',
     'link.download': '下载',
