@@ -7,6 +7,10 @@
  * stars / forks / pushedAt 是兜底值：页面打开时会尝试从 GitHub API 取最新数字，
  * 取不到（离线、限流）就显示这里的值。
  * tags 里写字符串的会原样显示；需要翻译的写成 { en, zh }。
+ * size 是版面：'wide' 图文左右并排、占满一行；'half' 上图下文，两个相邻的 half 拼成一行。
+ * media 是配图，文件都在 assets/media/。items 里每一项：
+ *   frame 是外框（phone / window / inset / handheld / kindle，样式在 style.css 的“配图”一节），
+ *   有 video 的会在滚动到时静音循环播放，image 就是它的封面；src 和 alt 都可以写成 { en, zh }。
  */
 
 window.SITE = {
@@ -28,11 +32,47 @@ window.PROJECTS = [
       zh: '装在浏览器里的聚会游戏合集。',
     },
     summary: {
-      en: 'Dice, Russian Roulette, Liar Card, Crocodile Dentist and Color Memory Quest, gathered on one page for game night. Built with React, TypeScript and Vite.',
-      zh: '骰子、俄罗斯轮盘、骗子牌、鳄鱼拔牙、颜色记忆，聚会时打开一个页面就够了。基于 React、TypeScript 与 Vite。',
+      en: 'Dice, Liar Card, Crocodile Dentist, Othello, Gomoku and more. Open the link, pass one phone around the table, and play. No app, no sign-up. Built with React, TypeScript and Vite.',
+      zh: '骰子、骗子牌、鳄鱼拔牙、黑白棋、五子棋……打开链接，一部手机传着玩，不用装应用，也不用注册。基于 React、TypeScript 与 Vite。',
     },
-    facts: [{ value: '5', en: 'games', zh: '款游戏' }],
+    facts: [{ value: '10', en: 'games', zh: '款游戏' }],
     tags: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'],
+    size: 'wide',
+    media: {
+      scene: 'party',
+      items: [
+        {
+          frame: 'phone',
+          image: 'assets/media/party-crocodile-dentist.webp',
+          width: 520,
+          height: 1040,
+          alt: {
+            en: 'Crocodile Dentist: a green crocodile mouth full of teeth to press',
+            zh: '鳄鱼拔牙：张着大嘴、等人按牙的绿色鳄鱼',
+          },
+        },
+        {
+          frame: 'phone',
+          image: 'assets/media/party-home.webp',
+          width: 520,
+          height: 1040,
+          alt: {
+            en: 'The PartyJS home screen with ten game cards',
+            zh: 'PartyJS 首页，排着十个游戏卡片',
+          },
+        },
+        {
+          frame: 'phone',
+          image: 'assets/media/party-othello.webp',
+          width: 520,
+          height: 1040,
+          alt: {
+            en: 'An Othello board on a phone',
+            zh: '手机上的黑白棋棋盘',
+          },
+        },
+      ],
+    },
     links: [
       { kind: 'play', href: 'https://winzipsdo.github.io/partyjs/' },
     ],
@@ -58,6 +98,34 @@ window.PROJECTS = [
       { value: '30', en: 'days of searchable history', zh: '天历史可搜索' },
     ],
     tags: ['Manifest V3', { en: 'Side panel', zh: '侧边栏' }, { en: 'Vertical tabs', zh: '竖向标签' }, { en: 'Plain JS', zh: '原生 JS' }],
+    size: 'wide',
+    media: {
+      scene: 'monk',
+      items: [
+        {
+          frame: 'window',
+          image: { en: 'assets/media/monk-spaces-en.webp', zh: 'assets/media/monk-spaces-zh.webp' },
+          video: { en: 'assets/media/monk-spaces-en.mp4', zh: 'assets/media/monk-spaces-zh.mp4' },
+          width: 1240,
+          height: 842,
+          alt: {
+            en: 'Chrome with a vertical tab sidebar, switching between personal, work and study spaces',
+            zh: '带竖向标签侧边栏的 Chrome，在个人、工作、学习几个空间之间切换',
+          },
+        },
+        {
+          frame: 'inset',
+          image: { en: 'assets/media/monk-leaves-en.webp', zh: 'assets/media/monk-leaves-zh.webp' },
+          video: { en: 'assets/media/monk-leaves-en.mp4', zh: 'assets/media/monk-leaves-zh.mp4' },
+          width: 720,
+          height: 448,
+          alt: {
+            en: 'A cursor sweeping fallen leaves off a tab that has not been opened for two hours',
+            zh: '鼠标把落叶从两小时没打开的标签上扫掉',
+          },
+        },
+      ],
+    },
     links: [
       { kind: 'site', href: 'https://winzipsdo.github.io/sweeping-monk/' },
       { kind: 'download', href: 'https://github.com/winzipsdo/sweeping-monk/releases/latest' },
@@ -80,6 +148,27 @@ window.PROJECTS = [
     },
     facts: [],
     tags: ['Ghostty', 'Starship', 'GLSL', { en: 'CRT shader', zh: 'CRT 着色器' }],
+    size: 'wide',
+    media: {
+      scene: 'wasteland',
+      items: [
+        {
+          frame: 'window',
+          image: 'assets/media/wasteland.webp',
+          video: 'assets/media/wasteland.mp4',
+          width: 1240,
+          height: 586,
+          alt: {
+            en: 'A terminal glowing in green phosphor, with a radiation-sign prompt',
+            zh: '泛着绿色磷光的终端，提示符是一个辐射标志',
+          },
+        },
+      ],
+      swatches: [
+        ['#071107', '#1f5f25', '#4aff5a', '#b6f7b6', '#ffb000', '#ff5f4a'],
+        ['#140c02', '#4d340a', '#ffb000', '#ffdca8', '#d4a574', '#ff6b3d'],
+      ],
+    },
     links: [],
   },
   {
@@ -104,6 +193,23 @@ window.PROJECTS = [
       { value: '×8', en: 'max combo', zh: '最高连击' },
     ],
     tags: ['M5Stack', 'PlatformIO', 'C++17', 'IMU'],
+    size: 'half',
+    media: {
+      scene: 'jet',
+      items: [
+        {
+          frame: 'handheld',
+          image: 'assets/media/jet.webp',
+          video: 'assets/media/jet.mp4',
+          width: 960,
+          height: 540,
+          alt: {
+            en: 'Pixel-art jet flying through a golden ring over a night sea, then banking, at sunset and by day',
+            zh: '像素战机在夜海上穿过金色圆环，之后是侧飞、日落和白天的画面',
+          },
+        },
+      ],
+    },
     links: [],
   },
   {
@@ -127,6 +233,23 @@ window.PROJECTS = [
       { value: '240×135', en: 'pixels', zh: '像素' },
     ],
     tags: ['M5Stack', 'PlatformIO', 'FLAC · MP3 · WAV', { en: 'Sprite stacking', zh: '切片堆叠' }],
+    size: 'half',
+    media: {
+      scene: 'vinyl',
+      items: [
+        {
+          frame: 'handheld',
+          image: 'assets/media/vinyl.webp',
+          video: 'assets/media/vinyl.mp4',
+          width: 960,
+          height: 540,
+          alt: {
+            en: 'Pixel-art album covers sliding past, then a record dropping onto a turntable',
+            zh: '像素风的专辑封面依次滑过，一张唱片落到转盘上',
+          },
+        },
+      ],
+    },
     links: [
       { kind: 'preview', href: 'https://winzipsdo.github.io/cardputer-vinyl/' },
     ],
@@ -152,6 +275,32 @@ window.PROJECTS = [
       { value: '1–4', en: 'bars per line, picked to fit', zh: '小节一行，按屏幕挑选' },
     ],
     tags: ['Kindle', 'LilyPond', 'Python', { en: 'E-ink', zh: '墨水屏' }],
+    size: 'wide',
+    media: {
+      scene: 'score',
+      items: [
+        {
+          frame: 'kindle',
+          image: 'assets/media/score-kindle.webp',
+          width: 1072,
+          height: 1448,
+          alt: {
+            en: 'The first page of Für Elise on a Kindle, four bars to a line',
+            zh: 'Kindle 上的《致爱丽丝》第一页，每行四小节',
+          },
+        },
+        {
+          frame: 'phone',
+          image: 'assets/media/score-phone.webp',
+          width: 600,
+          height: 1200,
+          alt: {
+            en: 'The same page on a phone, re-flowed to two bars a line',
+            zh: '同一首曲子在手机上，自动改成每行两小节',
+          },
+        },
+      ],
+    },
     links: [],
   },
 ];
@@ -178,6 +327,10 @@ window.I18N = {
     'hero.clock': 'Local time in Singapore',
     'projects.title': 'Pinned projects',
     'projects.lede': 'The repositories pinned on my GitHub profile, in the order they appear there.',
+    'media.pause': 'Pause animation',
+    'media.play': 'Play animation',
+    'desk.label': 'Six projects on six screens',
+    'desk.monkImage': 'assets/media/monk-spaces-en.webp',
     'link.source': 'Source',
     'link.context': ' ({repo})',
     'link.play': 'Play in browser',
@@ -192,6 +345,7 @@ window.I18N = {
     'meta.alias': 'also known as',
     'idle.title': 'Idle',
     'idle.lede': 'This page began as a place to stare into space. The lyrics stayed.',
+    'idle.portrait': 'Pixel portrait of Neal with a small dinosaur on top',
     'idle.next': 'Another lyric',
     'idle.pause': 'Pause',
     'idle.play': 'Resume',
@@ -220,6 +374,10 @@ window.I18N = {
     'hero.clock': '新加坡当地时间',
     'projects.title': '置顶项目',
     'projects.lede': '我在 GitHub 个人主页上置顶的仓库，按置顶顺序排列。',
+    'media.pause': '暂停动画',
+    'media.play': '播放动画',
+    'desk.label': '六块屏幕上的六个项目',
+    'desk.monkImage': 'assets/media/monk-spaces-zh.webp',
     'link.source': '源码',
     'link.context': '（{repo}）',
     'link.play': '在线试玩',
@@ -234,6 +392,7 @@ window.I18N = {
     'meta.alias': '又名',
     'idle.title': '发呆',
     'idle.lede': '这里最初只是一个用来发呆的页面，歌词留了下来。',
+    'idle.portrait': 'Neal 的像素头像，头顶趴着一只小恐龙',
     'idle.next': '换一句',
     'idle.pause': '暂停',
     'idle.play': '继续',

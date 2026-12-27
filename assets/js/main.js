@@ -156,9 +156,110 @@
     ]);
   }
 
+  /* ---------- 配图 ---------- */
+
+  function playIcon() {
+    var svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('class', 'icon');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    // 两个图形都画上，由按钮的 data-state 决定显示哪个
+    [['icon-pause', 'M9 6v12M15 6v12'], ['icon-play', 'M8 5.5v13l10.5-6.5Z']].forEach(function (shape) {
+      var path = document.createElementNS(SVG_NS, 'path');
+      path.setAttribute('class', shape[0]);
+      path.setAttribute('d', shape[1]);
+      svg.appendChild(path);
+    });
+    return svg;
+  }
+
+  var reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var stageObserver = null;
+  var stagePaused = {}; // 仓库名 → 用户是否手动暂停；切换语言重新渲染后仍然有效
+
+  function isStagePaused(repo) {
+    if (repo in stagePaused) return stagePaused[repo];
+    return !!(reduceMotion && reduceMotion.matches);
+  }
+
+  function syncStage(stage) {
+    var paused = isStagePaused(stage.getAttribute('data-repo'));
+    var play = !paused && stage.hasAttribute('data-visible') && !document.hidden;
+    Array.prototype.forEach.call(stage.querySelectorAll('video'), function (video) {
+      if (!play) {
+        video.pause();
+        return;
+      }
+      var started = video.play();
+      // 省电模式等会拒绝自动播放：停在封面图上就好
+      if (started && started.catch) started.catch(function () {});
+    });
+    var button = stage.querySelector('.stage__toggle');
+    if (button) {
+      button.setAttribute('data-state', paused ? 'paused' : 'playing');
+      button.setAttribute('aria-label', t(paused ? 'media.play' : 'media.pause') + t('link.context', { repo: stage.getAttribute('data-repo') }));
+    }
+  }
+
+  function renderShot(item) {
+    var alt = pick(item.alt);
+    var media;
+    if (item.video) {
+      media = h('video', {
+        src: pick(item.video), poster: pick(item.image), width: item.width, height: item.height,
+        preload: 'none', loop: true, playsinline: true, role: 'img', 'aria-label': alt,
+      });
+      media.muted = true; // 属性写法对脚本创建的元素不生效，不静音就不能自动播放
+    } else {
+      media = h('img', { width: item.width, height: item.height, loading: 'lazy', decoding: 'async', alt: alt });
+      media.src = pick(item.image); // 放在 loading 之后设置，懒加载才管用
+    }
+    return h('div', { class: 'shot shot--' + item.frame }, [media]);
+  }
+
+  function renderStage(project) {
+    var media = project.media;
+    if (!media) return null;
+    var hasVideo = media.items.some(function (item) { return item.video; });
+    var stage = h('div', { class: 'stage stage--' + media.scene, 'data-repo': project.repo }, media.items.map(renderShot));
+    if (media.swatches) {
+      stage.appendChild(h('div', { class: 'swatches', 'aria-hidden': 'true' }, media.swatches.map(function (colors) {
+        return h('div', { class: 'swatches__row' }, colors.map(function (color) {
+          var chip = h('span');
+          chip.style.backgroundColor = color;
+          return chip;
+        }));
+      })));
+    }
+    if (hasVideo) {
+      var button = h('button', { class: 'stage__toggle', type: 'button' }, [playIcon()]);
+      button.addEventListener('click', function () {
+        stagePaused[project.repo] = !isStagePaused(project.repo);
+        syncStage(stage);
+      });
+      stage.appendChild(button);
+      syncStage(stage);
+    }
+    return stage;
+  }
+
+  // 只播放屏幕里看得到的；视频文件也是到这时才开始下载
+  function watchStages() {
+    if (stageObserver) stageObserver.disconnect();
+    var stages = $$('.stage').filter(function (stage) { return stage.querySelector('video'); });
+    if (typeof IntersectionObserver !== 'function') return;
+    stageObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        entry.target.toggleAttribute('data-visible', entry.isIntersecting);
+        syncStage(entry.target);
+      });
+    }, { threshold: 0.35 });
+    stages.forEach(function (stage) { stageObserver.observe(stage); });
+  }
+
   function renderProject(project) {
     var repoUrl = 'https://github.com/' + SITE.user + '/' + project.repo;
-    var headingId = 'project-' + project.repo;
+    var headingId = 'project-' + project.repo + '-title';
 
     var head = h('div', { class: 'project__head' }, [
       h('h3', { class: 'project__name', id: headingId }, [h('a', { href: repoUrl, text: project.repo })]),
@@ -204,7 +305,10 @@
       ]),
     ]);
 
-    return h('li', { class: 'project' }, [head, body]);
+    return h('li', { class: 'project project--' + (project.size || 'wide'), id: 'project-' + project.repo }, [
+      renderStage(project),
+      h('div', { class: 'project__text' }, [head, body]),
+    ]);
   }
 
   function renderProjects() {
@@ -213,9 +317,16 @@
     var fallback = $('#projects-fallback');
     if (fallback) fallback.parentNode.removeChild(fallback);
     var frag = document.createDocumentFragment();
-    PROJECTS.forEach(function (project) { frag.appendChild(renderProject(project)); });
+    var wideCount = 0;
+    PROJECTS.forEach(function (project) {
+      var item = renderProject(project);
+      // 整行的项目图片左右交替
+      if (item.classList.contains('project--wide') && wideCount++ % 2) item.classList.add('project--flip');
+      frag.appendChild(item);
+    });
     while (list.firstChild) list.removeChild(list.firstChild);
     list.appendChild(frag);
+    watchStages();
   }
 
   function refreshMeta() {
@@ -272,7 +383,7 @@
         }
       });
       if (!got) {
-        // 全部失败（离线、被墙或被限流）：保留现有数字，15 分钟后再试，别每次刷新都打 5 个请求
+        // 全部失败（离线、被墙或被限流）：保留现有数字，15 分钟后再试，别每次刷新都把所有仓库请求一遍
         writeStore(STATS_KEY, JSON.stringify({ time: Date.now() - STATS_TTL + 15 * 6e4, data: liveStats }));
         return;
       }
@@ -381,7 +492,6 @@
   /* ---------- 歌词 ---------- */
 
   var LYRIC_INTERVAL = 6000;
-  var reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   var lyricFigure = $('#lyric');
   var lyricIndex = -1;
   var lyricTimer = null;
@@ -531,6 +641,7 @@
     // 页面在后台放久了，“x 小时前更新”会过时；切回来时刷新一下
     document.addEventListener('visibilitychange', function () {
       if (!document.hidden) refreshMeta();
+      $$('.stage').forEach(syncStage);
     });
 
     var year = $('#year');

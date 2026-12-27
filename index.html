@@ -21,9 +21,11 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Neal Zheng">
   <meta property="og:url" content="https://winzipsdo.github.io/">
-  <meta property="og:image" content="https://winzipsdo.github.io/share-img.jpg">
+  <meta property="og:image" content="https://winzipsdo.github.io/assets/media/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:description" content="Neal Zheng (winzipsdo): small things for the screens I spend my days with.">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
 
   <!-- 在首帧前确定主题和语言，避免闪烁 -->
   <script>
@@ -75,18 +77,50 @@
 
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
-      <p class="eyebrow"><span class="eyebrow__handle">@winzipsdo</span> · <span data-i18n="hero.place">Singapore</span></p>
-      <h1 class="hero__title" id="hero-title">Neal Zheng</h1>
-      <p class="hero__lede" data-i18n="hero.lede">I make small things for the screens I spend my days with: a calmer tab bar for Chrome, party games for the browser, a wasteland terminal, pixel toys for a pocket computer, and piano scores for an old Kindle.</p>
-      <div class="hero__actions">
-        <a class="btn btn--primary" href="#projects" data-i18n="hero.cta">Browse projects</a>
-        <a class="btn btn--ghost" href="https://github.com/winzipsdo" data-i18n="hero.github">Open GitHub profile</a>
+      <div class="hero__intro">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__handle">@winzipsdo</span> · <span data-i18n="hero.place">Singapore</span></p>
+          <h1 class="hero__title" id="hero-title">Neal Zheng</h1>
+          <p class="hero__clock" id="clock" hidden>
+            <span data-i18n="hero.clock">Local time in Singapore</span>
+            <time class="num" id="clock-time"></time>
+          </p>
+        </div>
+        <div>
+          <p class="hero__lede" data-i18n="hero.lede">I make small things for the screens I spend my days with: a calmer tab bar for Chrome, party games for the browser, a wasteland terminal, pixel toys for a pocket computer, and piano scores for an old Kindle.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#projects" data-i18n="hero.cta">Browse projects</a>
+            <a class="btn btn--ghost" href="https://github.com/winzipsdo" data-i18n="hero.github">Open GitHub profile</a>
+          </div>
+        </div>
       </div>
-      <p class="hero__clock" id="clock" hidden>
-        <span data-i18n="hero.clock">Local time in Singapore</span>
-        <time class="num" id="clock-time"></time>
-      </p>
     </section>
+
+    <!-- 首屏拼图：六个项目各占一块屏幕，点了跳到下面对应的项目 -->
+    <div class="desk">
+      <div class="wrap">
+        <ul class="desk__items" role="list" aria-label="Six projects on six screens" data-i18n-attr="aria-label:desk.label">
+          <li class="desk__item desk__item--terminal">
+            <a class="shot shot--window" href="#project-ghostty-starship-wasteland" aria-label="ghostty-starship-wasteland"><img src="assets/media/wasteland.webp" width="1240" height="586" alt=""></a>
+          </li>
+          <li class="desk__item desk__item--monk">
+            <a class="shot shot--window" href="#project-sweeping-monk" aria-label="sweeping-monk"><img src="assets/media/monk-spaces-en.webp" width="1240" height="842" alt="" data-i18n-attr="src:desk.monkImage"></a>
+          </li>
+          <li class="desk__item desk__item--phone">
+            <a class="shot shot--phone" href="#project-partyjs" aria-label="partyjs"><img src="assets/media/party-home.webp" width="520" height="1040" alt=""></a>
+          </li>
+          <li class="desk__item desk__item--kindle">
+            <a class="shot shot--kindle" href="#project-kindle-score-reader" aria-label="kindle-score-reader"><img src="assets/media/score-kindle.webp" width="1072" height="1448" alt=""></a>
+          </li>
+          <li class="desk__item desk__item--jet">
+            <a class="shot shot--handheld" href="#project-cardputer-jet" aria-label="cardputer-jet"><img src="assets/media/jet-sunset.webp" width="960" height="540" alt=""></a>
+          </li>
+          <li class="desk__item desk__item--vinyl">
+            <a class="shot shot--handheld" href="#project-cardputer-vinyl" aria-label="cardputer-vinyl"><img src="assets/media/vinyl.webp" width="960" height="540" alt=""></a>
+          </li>
+        </ul>
+      </div>
+    </div>
 
     <section class="section wrap" id="projects" aria-labelledby="projects-title">
       <header class="section__head">
@@ -110,19 +144,24 @@
         <h2 class="section__title" id="idle-title" data-i18n="idle.title">Idle</h2>
         <p class="section__lede" data-i18n="idle.lede">This page began as a place to stare into space. The lyrics stayed.</p>
       </header>
-      <div class="lyric__controls" id="lyric-controls" hidden>
-        <button class="btn btn--ghost btn--small" type="button" id="lyric-next" data-i18n="idle.next">Another lyric</button>
-        <button class="btn btn--ghost btn--small" type="button" id="lyric-pause">Pause</button>
+      <div class="idle">
+        <img class="idle__portrait" src="assets/media/portrait.webp" width="340" height="378" loading="lazy" alt="Pixel portrait of Neal with a small dinosaur on top" data-i18n-attr="alt:idle.portrait">
+        <div>
+          <figure class="lyric" id="lyric" lang="zh-CN">
+            <blockquote class="lyric__text" id="lyric-text">
+              <p>我把你画成花</p>
+              <p>未开的一朵花</p>
+              <p>再把思念一点一滴</p>
+              <p>画成雨落下</p>
+            </blockquote>
+            <figcaption class="lyric__source" id="lyric-source">画 · 邓紫棋</figcaption>
+          </figure>
+          <div class="lyric__controls" id="lyric-controls" hidden>
+            <button class="btn btn--ghost btn--small" type="button" id="lyric-next" data-i18n="idle.next">Another lyric</button>
+            <button class="btn btn--ghost btn--small" type="button" id="lyric-pause">Pause</button>
+          </div>
+        </div>
       </div>
-      <figure class="lyric" id="lyric" lang="zh-CN">
-        <blockquote class="lyric__text" id="lyric-text">
-          <p>我把你画成花</p>
-          <p>未开的一朵花</p>
-          <p>再把思念一点一滴</p>
-          <p>画成雨落下</p>
-        </blockquote>
-        <figcaption class="lyric__source" id="lyric-source">画 · 邓紫棋</figcaption>
-      </figure>
       <!-- 只有点“换一句”时才写入，读屏软件会念出新歌词；自动轮播不打扰 -->
       <p class="sr-only" id="lyric-status" role="status" lang="zh-CN"></p>
     </section>
