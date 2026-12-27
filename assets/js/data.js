@@ -131,13 +131,36 @@ window.PROJECTS = [
       { kind: 'preview', href: 'https://winzipsdo.github.io/cardputer-vinyl/' },
     ],
   },
+  {
+    repo: 'kindle-score-reader',
+    alias: '琴谱',
+    kind: { en: 'E-reader app', zh: '电子书应用' },
+    language: 'JavaScript',
+    stars: 0,
+    forks: 0,
+    pushedAt: '2026-12-27T04:04:03Z',
+    tagline: {
+      en: 'Piano scores that re-flow for an old Kindle.',
+      zh: '让旧 Kindle 变成会自己排版的琴谱。',
+    },
+    summary: {
+      en: 'Scores are written as LilyPond source and engraved to vector graphics, then a small offline app lays out the lines and pages for whatever screen it runs on. Tap left or right to turn the page, and read repeats as printed or written out in playing order. Comes with Für Elise and Canon in D, and runs in any browser too.',
+      zh: '谱子用 LilyPond 写成源文件，排成矢量图，再由一个离线小程序按屏幕大小现排每一行、每一页。点左右两侧翻页，反复记号可以按原谱看，也可以按演奏顺序展开。自带《致爱丽丝》和《D 大调卡农》，在普通浏览器里也能看。',
+    },
+    facts: [
+      { value: '2', en: 'scores included', zh: '首自带曲目' },
+      { value: '1–4', en: 'bars per line, picked to fit', zh: '小节一行，按屏幕挑选' },
+    ],
+    tags: ['Kindle', 'LilyPond', 'Python', { en: 'E-ink', zh: '墨水屏' }],
+    links: [],
+  },
 ];
 
 /* 界面文案。HTML 里用 data-i18n="key" 引用。 */
 window.I18N = {
   en: {
     'meta.title': 'Neal Zheng',
-    'meta.description': 'Neal Zheng (winzipsdo): a Chrome tab sidebar, party games for the browser, a wasteland terminal theme, and pixel-art firmware for the M5Stack Cardputer.',
+    'meta.description': 'Neal Zheng (winzipsdo): a Chrome tab sidebar, party games for the browser, a wasteland terminal theme, pixel-art firmware for the M5Stack Cardputer, and a piano score reader for old Kindles.',
     'a11y.skip': 'Skip to content',
     'a11y.home': 'Neal Zheng, home',
     'nav.label': 'Sections',
@@ -149,7 +172,7 @@ window.I18N = {
     'toggle.toDark': 'Switch to dark theme',
     'toggle.toLight': 'Switch to light theme',
     'hero.place': 'Singapore',
-    'hero.lede': 'I make small things for the screens I spend my days with: a calmer tab bar for Chrome, party games for the browser, a wasteland terminal, and pixel toys for a pocket computer.',
+    'hero.lede': 'I make small things for the screens I spend my days with: a calmer tab bar for Chrome, party games for the browser, a wasteland terminal, pixel toys for a pocket computer, and piano scores for an old Kindle.',
     'hero.cta': 'Browse projects',
     'hero.github': 'Open GitHub profile',
     'hero.clock': 'Local time in Singapore',
@@ -179,7 +202,7 @@ window.I18N = {
   },
   zh: {
     'meta.title': 'Neal Zheng',
-    'meta.description': 'Neal Zheng（winzipsdo）的个人主页：Chrome 竖向标签栏、浏览器聚会游戏、废土风终端主题，以及 M5Stack Cardputer 上的像素固件。',
+    'meta.description': 'Neal Zheng（winzipsdo）的个人主页：Chrome 竖向标签栏、浏览器聚会游戏、废土风终端主题、M5Stack Cardputer 上的像素固件，以及旧 Kindle 上的钢琴谱阅读器。',
     'a11y.skip': '跳到正文',
     'a11y.home': 'Neal Zheng，回到首页',
     'nav.label': '页面导航',
@@ -191,7 +214,7 @@ window.I18N = {
     'toggle.toDark': '切换到深色主题',
     'toggle.toLight': '切换到浅色主题',
     'hero.place': '新加坡',
-    'hero.lede': '给每天对着的屏幕做点小东西：更安静的 Chrome 标签栏、浏览器里的聚会游戏、废土风的终端，还有掌上电脑里的像素玩具。',
+    'hero.lede': '给每天对着的屏幕做点小东西：更安静的 Chrome 标签栏、浏览器里的聚会游戏、废土风的终端、掌上电脑里的像素玩具，还有旧 Kindle 上的钢琴谱。',
     'hero.cta': '看看项目',
     'hero.github': '打开 GitHub 主页',
     'hero.clock': '新加坡当地时间',
